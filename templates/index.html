@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI YouTube Shorts Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14v-4h-2v-2h4v6h-2zm0-8V6h2v2h-2z" fill="currentColor"/>
+                </svg>
+                AI Shorts Generator
+            </div>
+            <div class="badge">Powered by Llama 3.1</div>
+        </header>
+
+        <main>
+            <div class="hero">
+                <h1>Turn Long Videos into <span class="gradient-text">Viral Shorts</span></h1>
+                <p>Drop a YouTube link and our local AI will instantly extract the most engaging moments and auto-crop them for TikTok, Reels, and Shorts.</p>
+            </div>
+
+            <div class="card glass-card input-section">
+                <form id="generate-form">
+                    <div class="input-group">
+                        <input type="url" id="youtube-url" placeholder="https://www.youtube.com/watch?v=..." required>
+                        <button type="submit" id="submit-btn">
+                            <span>Generate Shorts</span>
+                            <div class="loader-spinner" id="btn-spinner" style="display: none;"></div>
+                        </button>
+                    </div>
+                    <div class="options">
+                        <label>
+                            Number of Clips:
+                            <select id="num-clips">
+                                <option value="1">1</option>
+                                <option value="2" selected>2</option>
+                                <option value="3">3</option>
+                                <option value="5">5</option>
+                            </select>
+                        </label>
+                        <label>
+                            Mode:
+                            <select id="mode">
+                                <option value="local" selected>Local (Ollama + M1)</option>
+                                <option value="api">API (MuAPI)</option>
+                            </select>
+                        </label>
+                    </div>
+                </form>
+            </div>
+
+            <div id="status-container" class="status-container" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <p id="status-text" class="status-text">Processing your video... This might take a few minutes locally.</p>
+            </div>
+
+            <div id="results-container" class="results-container" style="display: none;">
+                <h2>Generated <span class="gradient-text">Highlights</span></h2>
+                <div id="shorts-grid" class="shorts-grid">
+                    <!-- Shorts will be injected here -->
+                </div>
+            </div>
+            
+            <div id="error-container" class="error-container glass-card" style="display: none;">
+                <h3 class="error-title">Error</h3>
+                <p id="error-message"></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

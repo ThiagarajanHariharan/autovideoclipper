@@ -23,6 +23,7 @@ def call_openai_llm(prompt: str) -> str:
         model=OPENAI_MODEL,
         temperature=0.7,
         messages=[{"role": "user", "content": prompt}],
+        response_format={"type": "json_object"},
     )
     return response.choices[0].message.content or ""
 
